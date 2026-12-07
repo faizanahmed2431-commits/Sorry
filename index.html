@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Madam Ji 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #fce4ec, #fff7fa);
+    color: #765263;
+    min-height: 100vh;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    text-align: center;
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.85);
+    padding: 38px 25px;
+    border-radius: 28px;
+    box-shadow: 0 12px 35px rgba(180,110,140,0.15);
+    border: 1px solid #f8d9e5;
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 34px;
+    color: #c47796;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+button {
+    background: #d98ba8;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+button:hover {
+    background: #c67594;
+}
+
+#apology {
+    display: none;
+}
+
+.apology-text {
+    margin: 25px 0;
+}
+
+.voice-section {
+    background: #fff0f5;
+    border: 1px dashed #e6a8be;
+    border-radius: 20px;
+    padding: 22px 15px;
+    margin-top: 28px;
+}
+
+.voice-section h2 {
+    color: #bd718e;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.heart-small {
+    font-size: 24px;
+    margin-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop>
+    <source src="background-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FIRST SCREEN -->
+<section class="screen" id="welcome">
+    <div class="card">
+
+        <div class="heart">💗</div>
+
+        <h1>Sorry Madam Ji</h1>
+
+        <p>I have something to say...</p>
+
+        <button onclick="openApology()">
+            Open 💌
+        </button>
+
+    </div>
+</section>
+
+
+<!-- APOLOGY SCREEN -->
+<section class="screen" id="apology">
+    <div class="card">
+
+        <div class="heart">🥺💗</div>
+
+        <h1>I'm Really Sorry</h1>
+
+        <div class="apology-text">
+            <p>
+                I'm sorry that I fought with you.
+                <br>
+                I'm really sorry.
+                <br>
+                Please forgive me.
+            </p>
+        </div>
+
+        <!-- VOICE NOTE -->
+        <div class="voice-section">
+
+            <h2>🎙️ A Voice Note For You</h2>
+
+            <p>Please listen to this...</p>
+
+            <audio controls>
+                <source src="voice-note.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+
+        </div>
+
+        <div class="heart-small">💗</div>
+
+    </div>
+</section>
+
+
+<script>
+function openApology() {
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("apology").style.display = "flex";
+
+    const music = document.getElementById("backgroundMusic");
+
+    music.volume = 0.25;
+
+    music.play().catch(() => {});
+}
+</script>
+
+</body>
+</html>
